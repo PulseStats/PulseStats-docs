@@ -1,0 +1,3791 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Real-time player statistics for Source engine game servers, with a website and an admin panel.">
+      
+      
+      
+        <link rel="canonical" href="https://pulsestats.github.io/PulseStats-docs/contributing/website-code/">
+      
+      
+        <link rel="prev" href="../../reference/web-api/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/logo.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>The website's code - PulseStats</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#pulsestats-panel-web" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="PulseStats" class="md-header__button md-logo" aria-label="PulseStats" data-md-component="logo">
+      
+  <img src="../../assets/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            PulseStats
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              The website's code
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/PulseStats/PulseStats" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    PulseStats
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../getting-started/quick-start/" class="md-tabs__link">
+          
+  
+  
+  Get started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../install/" class="md-tabs__link">
+          
+  
+  
+  Install
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../website/" class="md-tabs__link">
+          
+  
+  
+  Use PulseStats
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../help/faq/" class="md-tabs__link">
+          
+  
+  
+  Help
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../reference/" class="md-tabs__link">
+          
+  
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+  Development
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="PulseStats" class="md-nav__button md-logo" aria-label="PulseStats" data-md-component="logo">
+      
+  <img src="../../assets/logo.svg" alt="logo">
+
+    </a>
+    PulseStats
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/PulseStats/PulseStats" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    PulseStats
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Get started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Get started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/quick-start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/first-server/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connect a game server
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/how-it-works/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How it works
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Install
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Which installation?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker (recommended)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/docker-external-mysql/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker with your own MySQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/windows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Windows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/manual/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Without Docker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/reverse-proxy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HTTPS and a domain
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/upgrading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Updating
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/backup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backups and moving
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/from-hlstats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coming from HLstatsX
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Use PulseStats
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Use PulseStats
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_1" id="__nav_4_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The website
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    The website
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../website/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A tour of the website
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../website/users-and-roles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Staff accounts and roles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../website/customising/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Look and feel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Your stats
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Your stats
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/how-stats-work/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How stats work
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/recipes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Common tasks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/seasons-and-awards/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Seasons, periods and awards
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Game servers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Game servers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../game-servers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The plugins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../game-servers/install-by-game/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install for your game
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../game-servers/games/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Supported games
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../building-plugins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build the plugins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../game-servers/install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install the plugins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../game-servers/configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plugin settings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../game-servers/commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Player commands
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../game-servers/zombie-escape/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Zombie Escape
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Help
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Help
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../help/faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../help/troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../help/glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../help/community/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Community and support
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rules and packs
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Rules and packs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/concepts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Definitions in detail
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/rules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rules and expressions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/rules-actions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changing other entities, loops, messages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/rules-time-and-notifications/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Durations and notifications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/stat-presentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How stats are presented
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/game-packs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Game packs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/games-and-servers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Games and servers (SQL)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/periods-and-awards/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Periods and awards in detail
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/player-sessions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Player sessions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/schedules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Schedules
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/countdowns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Countdowns
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/signatures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Player signatures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The daemon
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    The daemon
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Settings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/environment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Environment variables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/network/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network and firewall
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Commands and tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Development
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_2" id="__nav_7_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../development/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../layout/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project layout
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tests and CI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Writing the docs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_3" id="__nav_7_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Game server plugins
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Game server plugins
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../writing-a-game-plugin/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Writing a game plugin
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plugin-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plugin API (includes)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../game-servers/chat-hits-and-shots/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chat, hits and shots
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7_4" id="__nav_7_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Daemon and website
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Daemon and website
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Game server protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/web-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The website's code
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The website's code
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#run-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#deploy-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deploy it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-the-pages-are-organised" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How the pages are organised
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#editing-a-schema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Editing a schema
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#searching" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Searching
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#images" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Images
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#listings-the-stat-and-which-way-it-is-going" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Listings: the stat, and which way it is going
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#charts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Charts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#periods-nested" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Periods, nested
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#awards" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Awards
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-sites-own-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The site's own settings
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#permissions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Permissions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#conventions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conventions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adding-a-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adding a page
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#run-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#deploy-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deploy it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-the-pages-are-organised" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How the pages are organised
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#editing-a-schema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Editing a schema
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#searching" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Searching
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#images" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Images
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#listings-the-stat-and-which-way-it-is-going" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Listings: the stat, and which way it is going
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#charts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Charts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#periods-nested" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Periods, nested
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#awards" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Awards
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-sites-own-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The site's own settings
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#permissions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Permissions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#conventions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conventions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adding-a-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adding a page
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<!-- The content is web/README.md itself, included when the site is built: edit that file, not this one. -->
+<h1 id="pulsestats-panel-web">PulseStats panel (<code>web/</code>)<a class="headerlink" href="#pulsestats-panel-web" title="Permanent link">&para;</a></h1>
+<p>The website and admin panel of PulseStats: React 19 + TypeScript + Vite, talking to the daemon's web API
+(<code>pulsestats/api/web/</code>, served by the daemon itself on <code>WebAPI.port</code>, 5000 by default).</p>
+<p>No UI framework, no state library, no CSS framework — the panel is tables, cards and forms over one JSON API, and
+every dependency would have been more code than the app. What it does have:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src/api/client.ts</code></td>
+<td>the only place that calls <code>fetch</code>; turns an error response into an <code>ApiError</code> with the API's own message, sends <code>X-Requested-With</code>, and signals a 401</td>
+</tr>
+<tr>
+<td><code>src/api/types.ts</code></td>
+<td>the response shapes (not exhaustive on purpose: an unknown new field must never break a page)</td>
+</tr>
+<tr>
+<td><code>src/auth/AuthContext.tsx</code></td>
+<td>who is signed in and <code>can("servers.manage")</code> — asked by every component; notices a session that ended</td>
+</tr>
+<tr>
+<td><code>src/hooks/useApi.ts</code></td>
+<td><code>useApi()</code> (GET with loading/error/reload, optional polling, aborted when the page moves on), <code>useDebounced</code>, <code>useStored</code></td>
+</tr>
+<tr>
+<td><code>src/components/ui.tsx</code></td>
+<td><code>&lt;Can&gt;</code>, <code>&lt;Card&gt;</code>, <code>&lt;Tile&gt;</code>, <code>&lt;Table&gt;</code>, <code>&lt;Pager&gt;</code>, <code>&lt;Modal&gt;</code> / <code>useConfirm()</code>, <code>&lt;SearchInput&gt;</code> / <code>&lt;AdvancedSearch&gt;</code>, <code>&lt;Field&gt;</code> / <code>&lt;SwitchRow&gt;</code>, <code>&lt;Tabs&gt;</code>, <code>&lt;Thumb&gt;</code> / <code>&lt;Banner&gt;</code>, <code>useToast()</code>, badges and the value/date formatting</td>
+</tr>
+<tr>
+<td><code>src/components/icons.tsx</code></td>
+<td>the icons, as inline SVG: twenty line icons that inherit <code>currentColor</code> and the font size of whatever they sit in, instead of an icon package</td>
+</tr>
+<tr>
+<td><code>src/components/Layout.tsx</code></td>
+<td>the sidebar (a drawer on phones): the servers of the game being browsed, permission-filtered navigation, the theme picker</td>
+</tr>
+<tr>
+<td><code>src/site/themes.ts</code></td>
+<td>the themes (id, name, light or dark) and which one a page is shown in: forced, the visitor's choice, the site's default</td>
+</tr>
+<tr>
+<td><code>src/components/RuleBuilder.tsx</code></td>
+<td>the rule editor: the form half of a stat's or an info's <code>value_config</code></td>
+</tr>
+<tr>
+<td><code>src/components/JsonEditor.tsx</code></td>
+<td>a textarea that edits one JSON object, with its parse error under it</td>
+</tr>
+<tr>
+<td><code>src/components/SchemaForms.tsx</code></td>
+<td>the dialogs that write a schema: entity type, stat, info, entity, event type</td>
+</tr>
+<tr>
+<td><code>src/components/AdminForms.tsx</code></td>
+<td>the dialogs that add or edit a game and a server (and show a new server's token once)</td>
+</tr>
+<tr>
+<td><code>src/pages/</code></td>
+<td>one file per page, each mapped to a URL in <code>src/App.tsx</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="run-it">Run it<a class="headerlink" href="#run-it" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">cd</span><span class="w"> </span>web
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>npm<span class="w"> </span>install
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>npm<span class="w"> </span>run<span class="w"> </span>dev<span class="w">          </span><span class="c1"># http://localhost:5173</span>
+</code></pre></div>
+<p><code>npm run dev</code> proxies <code>/api</code> to <code>http://127.0.0.1:5000</code> (the daemon's web API), so the browser sees a single
+origin and the session cookie works with no CORS setup. Point it elsewhere with <code>PULSESTATS_API_URL</code> in
+<code>web/.env</code> (see <code>.env.example</code>).</p>
+<p>Then start the daemon (<code>python -m pulsestats</code> in the repository root) and sign in. The first administrator is
+created on the daemon's first start: its username is <code>WebAPI.BootstrapAdminUsername</code> (default <code>admin</code>) and its
+password comes from <code>PULSESTATS_WEB_ADMIN_PASSWORD</code>, or is generated and written to <code>updates/admin-password.txt</code>
+(readable by the daemon's user only; the log says where, never the password itself):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Panel: administrator 'admin' created with a generated password, written to /…/updates/admin-password.txt (…)
+</code></pre></div>
+<p>Other scripts:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>npm<span class="w"> </span>run<span class="w"> </span>build<span class="w">        </span><span class="c1"># type-check and bundle into web/dist/</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>npm<span class="w"> </span>run<span class="w"> </span>preview<span class="w">      </span><span class="c1"># serve the built bundle locally</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>npm<span class="w"> </span>run<span class="w"> </span>typecheck<span class="w">    </span><span class="c1"># tsc --noEmit</span>
+</code></pre></div>
+<h2 id="deploy-it">Deploy it<a class="headerlink" href="#deploy-it" title="Permanent link">&para;</a></h2>
+<p><strong>With Docker.</strong> The root <code>Dockerfile</code> builds the panel and the daemon serves it itself (<code>WebAPI.PanelPath</code>), on
+the same port as the API: <code>./install.sh</code> at the root sets up that image with MySQL, see the
+<a href="https://pulsestats.github.io/PulseStats-docs/install/docker/">installation docs</a>. <code>web/Dockerfile</code> is the panel alone behind Caddy, forwarding <code>/api/</code> to
+the daemon named by <code>PULSESTATS_API</code> (<code>host:port</code>, default <code>daemon:5000</code>), for a setup that keeps them apart. It
+runs as <code>nobody</code> on <code>:8080</code>, and believes <code>X-Forwarded-For</code> only from the proxies in
+<code>PULSESTATS_WEB_TRUSTED_PROXIES</code> (space separated, e.g. <code>172.17.0.1</code>; none by default).</p>
+<p><strong>From the daemon, without Docker.</strong> <code>npm run build</code>, then set <code>WebAPI.PanelPath</code> to <code>web/dist</code> (or
+<code>PULSESTATS__WebAPI__PanelPath=web/dist</code> in the environment) and restart: the daemon serves the panel on
+<code>WebAPI.port</code>, with no other web server.</p>
+<p>Otherwise <code>npm run build</code> produces static files in <code>web/dist/</code>. Two sane setups:</p>
+<p><strong>One origin (recommended).</strong> Serve <code>dist/</code> and forward <code>/api</code> to the daemon from the same host name, e.g. nginx:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">server</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="kn">server_name</span><span class="w"> </span><span class="s">stats.example.com</span><span class="p">;</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">    </span><span class="kn">location</span><span class="w"> </span><span class="s">/api/</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">        </span><span class="kn">proxy_pass</span><span class="w"> </span><span class="s">http://127.0.0.1:5000</span><span class="p">;</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">        </span><span class="kn">proxy_set_header</span><span class="w"> </span><span class="s">X-Forwarded-For</span><span class="w"> </span><span class="nv">$remote_addr</span><span class="p">;</span><span class="w">   </span><span class="c1"># the real client IP (never append to what the client sent)</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">        </span><span class="kn">proxy_set_header</span><span class="w"> </span><span class="s">Host</span><span class="w"> </span><span class="nv">$host</span><span class="p">;</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="w">    </span><span class="kn">location</span><span class="w"> </span><span class="s">/</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="w">        </span><span class="kn">root</span><span class="w"> </span><span class="s">/srv/pulsestats/web/dist</span><span class="p">;</span>
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="w">        </span><span class="kn">try_files</span><span class="w"> </span><span class="nv">$uri</span><span class="w"> </span><span class="s">/index.html</span><span class="p">;</span><span class="w">        </span><span class="c1"># the panel is a single-page app: unknown paths go to index.html</span>
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="p">}</span>
+</code></pre></div>
+<p>Nothing else to configure: the cookie is first-party, and <code>WebAPI.CORSOrigins</code> is not involved.</p>
+<p><strong>Two origins, same site.</strong> Build with <code>VITE_API_BASE=https://api.example.com</code>, add the panel's origin to
+<code>WebAPI.CORSOrigins</code>, and set <code>WebAPI.SessionCookieSecure</code> to <code>true</code>. Keep <code>WebAPI.host</code> on <code>127.0.0.1</code> and put a
+TLS proxy in front; the API is HTTP only by design.</p>
+<p>This only works when the panel and the API are on the <strong>same site</strong> (the same registrable domain, e.g.
+<code>stats.example.com</code> and <code>api.example.com</code>): the session cookie is <code>SameSite=Lax</code>, and a browser never attaches a
+Lax cookie to a <code>fetch</code> from another site. A panel on <code>example.net</code> talking to an API on <code>example.com</code> signs in
+and then looks signed out on every request. For that, use the one-origin setup above.</p>
+<p>Every request also carries <code>X-Requested-With: PulseStats</code> (the API requires it on writes, as CSRF protection), so
+with two origins the browser sends a CORS preflight first: <code>WebAPI.CORSOrigins</code> must list the panel's origin.</p>
+<h2 id="how-the-pages-are-organised">How the pages are organised<a class="headerlink" href="#how-the-pages-are-organised" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>/                                   dashboard: every server, live, in one request (/api/overview)
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>/games                              games and their servers (redirects when there is only one of each)
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>/servers/:ref                       a server: online players, what it tracks, running periods, totals
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>/servers/:ref/players               players, ranked by the server's own stat + /:targetName for a profile
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>                                    (a profile has its own tabs: ?tab=stats|sessions|awards|identity)
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>/servers/:ref/types                 every entity type: players, maps, weapons, teams, countries…
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>/servers/:ref/types/:code           one type: ranking, all entities, the definitions editor, its JSON
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>/servers/:ref/types/:code/:target   one entity: every stat and info, its name and image, editable with entities.manage
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>/servers/:ref/periods[/:id]         periods and their counters/awards (open ones are live)
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>/servers/:ref/awards                every award the server gave
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>/servers/:ref/events                event types (the schema: definitions.manage) and the raw log (events.view)
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>/servers/:ref/schedules             maintenance schedules
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>/servers/:ref/config                per-server configuration, and the game-server token (needs servers.manage)
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>/website                            what the public site looks like: name, theme, accent, dashboard notice
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>/settings /users /roles /audit      the panel's administration
+<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>/login                              sign in (`?next=/servers/css1` comes back there afterwards)
+</code></pre></div>
+<p><code>:ref</code> is a server's <code>short_name</code> or its id — the API accepts both, so <code>/servers/css1</code> and <code>/servers/3</code> are the
+same page. Every page is a real URL: a leaderboard or a player profile can be bookmarked and shared.</p>
+<p>Every route also carries the permission it needs (<code>RequirePermission</code> in <code>src/App.tsx</code>). The sidebar already
+leaves out what a role may not use, but a link is not a lock: without the guard, typing <code>/servers/css1/config</code>
+mounted the configuration editor and only replaced it once the API answered 403, which reads as "I can see the
+server's settings". The API's own check is still the one that matters — this is about not showing somebody a
+page that was never theirs.</p>
+<p>Some of what is on a page is behind a permission for the same reason the page is: it is about the daemon rather
+than about the game (#224). A visitor is not shown how big the entity cache is, which events move a stat, what
+a server's events are called, whether a type is kept in memory, or a player's SteamID in the three spellings
+that exist to be pasted into a config. The README at the root lists them with the permission each one needs.</p>
+<h2 id="editing-a-schema">Editing a schema<a class="headerlink" href="#editing-a-schema" title="Permanent link">&para;</a></h2>
+<p>With <code>definitions.manage</code>, the panel is a schema editor: entity types, stat and info definitions with their rules,
+and event types. Three decisions shaped it, and they are worth knowing before changing <code>RuleBuilder.tsx</code>:</p>
+<ol>
+<li><strong>The object is the state; the form is a view of it.</strong> Every control edits <code>value_config</code> immutably and hands
+   the whole object up, so the Form and JSON views cannot disagree, and a key the form does not know about (one
+   added to the daemon tomorrow) is carried through untouched instead of dropped on the next save.</li>
+<li><strong>What the form cannot express, it does not touch.</strong> <code>isSimpleBlock()</code> decides whether one event's rule fits the
+   form — a single block, flat <code>if</code>/<code>elif</code>/<code>else</code> branches, no <code>{variable, value}</code> wrapper. Anything else is shown
+   as read-only JSON for that event with the JSON tab one click away: rendering an approximation and then saving
+   the approximation would silently rewrite somebody's rule.</li>
+<li><strong>The server validates, not the form.</strong> <code>POST .../rule-check</code> compiles the config through the real
+   <code>ValueResolver</code> and answers valid/why-not without saving. The form prevents typos; re-implementing the
+   validator here would mean two definitions of what a rule may say, and the panel's would lag.</li>
+</ol>
+<p>What every field may name comes from one request, <code>GET .../rule-reference</code>: the events of <em>this</em> server with their
+roles and payload fields, the entity types with their stats and infos, the config keys, the operations, the
+functions an expression may call, the colour tags a message may use. So the suggestions under an expression are
+the ones that actually resolve on this server — and a rule naming an event the server does not have yet is kept
+and reported, not refused (a pack is often loaded before the plugin that pushes its events).</p>
+<p>Keys are never editable. A stat's values, an info's values and an event's logged events are stored against its id
+and found by its key, so renaming one would orphan them: the API refuses it, and the field is read-only rather
+than offering something that will fail. Deleting a stat does delete its values — the dialog says so in those words.</p>
+<h2 id="searching">Searching<a class="headerlink" href="#searching" title="Permanent link">&para;</a></h2>
+<p>Every listing has a search box, and most have an <code>&lt;AdvancedSearch&gt;</code> disclosure next to it with the filters that
+page can offer. Two rules:</p>
+<ul>
+<li><strong>A filter is a query, never a filter applied to the page after it arrived.</strong> Otherwise the pager still offers
+  pages the filter removed, and anything past the first page is invisible to it. Each filter here maps to a
+  parameter the API narrows with SQL, so <code>total</code> follows.</li>
+<li><strong>A closed panel is not a hidden filter.</strong> <code>&lt;AdvancedSearch activeCount={n}&gt;</code> shows how many are set, because a
+  filter you forgot you set is the one that makes a page look empty.</li>
+</ul>
+<p>A date field gives a local moment; convert it with <code>new Date(value).toISOString()</code> before sending, since the API
+takes an instant and the daemon stores UTC.</p>
+<h2 id="images">Images<a class="headerlink" href="#images" title="Permanent link">&para;</a></h2>
+<p>A game, a server, an entity type and an entity can each carry a picture, and the daemon only stores the text —
+there is no upload. <code>&lt;Thumb&gt;</code> renders one with a fallback that matters more than the image: most entities will
+never have one, so "no image" has to look deliberate rather than broken. It shows the first letters on a tint
+derived from the name, and a URL that fails to load falls back to the same thing, so an image that moved does not
+leave a broken-image glyph in every row of a table.</p>
+<p>A picture nobody here chose has to behave anyway, so both components pin what they can:</p>
+<ul>
+<li><code>&lt;Thumb&gt;</code> is a square of a fixed size with <strong>every</strong> dimension pinned — <code>inline-size</code>, <code>min-inline-size</code> and
+  <code>max-inline-size</code> together, plus <code>aspect-ratio</code> — because a flex or grid child with only <code>width</code> set can still
+  be stretched by its container, which is how one very wide logo used to take a whole table row with it. Its
+  image is <code>object-fit: contain</code> by default, so a logo far wider than it is tall is letterboxed and stays
+  recognisable instead of being cropped to its middle; <code>fit="cover"</code> is for a photo-like image with no edges
+  worth keeping.</li>
+<li><strong>A stored path is resolved from the site root.</strong> People write <code>images/servers/css1.png</code>, and a browser
+  resolves that against the <em>page</em>: the same value loaded on <code>/</code> and <code>/games</code> and 404'd on <code>/servers/css1</code>,
+  where it became <code>/servers/images/servers/css1.png</code>. <code>imageSource()</code> prefixes the <code>/</code>; an absolute URL, a
+  protocol-relative one and a <code>data:</code> URI are left alone.</li>
+<li>A picture is editable wherever one is shown: <code>&lt;EntityMediaDialog&gt;</code> sets an entity's name and image, and with
+  <code>imageOnly</code> (a player's About tab) only the picture — a player's name is their in-game nickname, which the
+  daemon rewrites on their next connect, so offering a field for it would be offering to lose an edit.</li>
+<li><code>&lt;Banner&gt;</code> is the wide version at the top of a server's or a game's page. Its image is absolutely positioned,
+  so however big the file is it is a background and nothing it does changes the layout; the header's height
+  comes from its own content (between <code>min-height</code> and <code>max-height</code>) and the artwork is centred and cropped to
+  that band. A page without one keeps its shape.</li>
+</ul>
+<h2 id="listings-the-stat-and-which-way-it-is-going">Listings: the stat, and which way it is going<a class="headerlink" href="#listings-the-stat-and-which-way-it-is-going" title="Permanent link">&para;</a></h2>
+<p>A listing of players or of entities is a ranking, not a directory. <code>GET .../players</code>, <code>.../entities</code> and
+<code>.../leaderboard</code> each carry two extra things:</p>
+<ul>
+<li><code>stats</code> — the columns the page fills, in order: the stat the daemon itself ranks by (<code>Server.main_stat</code>, the
+  same one <code>!top</code> uses in game), then the type's other main stats.</li>
+<li><code>stats[].trend</code> on every row — how much that stat moved over the last <code>trend_days</code> (7 by default), summed from
+  <code>pulsestats_period_stats</code>, which is what the daemon already writes per period. There is no history table.</li>
+</ul>
+<p>The player entity type is left out of the entity-type listings for anyone without <code>definitions.manage</code>:
+players have a page of their own with their ranking and their profiles, and a second door labelled "Players"
+leading to a bare entity listing only makes the menu ambiguous. Somebody editing the schema still needs it,
+since that is where a player's stats and rules are defined.</p>
+<p><code>&lt;StatCell&gt;</code> renders a value with its <code>&lt;Trend&gt;</code> beside it. The case to keep in mind is <code>trend: null</code>: no period
+recorded a change, which is <strong>not</strong> a trend of zero (they played and gained nothing). A null draws no arrow at
+all, because a flat zero for everyone who is away would say something untrue about them. Colour is never the
+only channel — the arrow glyph and the amount are text, and the title says over how long.</p>
+<p><code>?sort=stat</code> ranks a page of players by that stat; a server whose players have no rankable stat answers 400 and
+the page falls back to "last seen" rather than showing an error about a sort nobody chose.</p>
+<p>The players page also ranks <strong>one day</strong>. Its day picker lists "All time" and then the days <code>GET .../players/daily</code>
+says there is a daily period for — today and up to 28 days back, newest first, and only those: a day the daemon
+was not running is not offered as an empty table. Choosing one switches the table to that endpoint, where every
+column is what the stat <em>gained</em> that day (signed and coloured like a profile's Daily tab) instead of what it
+stands at. A header click picks the stat the day is ranked by, always best first. The advanced filters (last
+seen, sessions, online) describe a player's whole history, so they are hidden while a day is shown. The picker
+is absent on a server whose pack declares no daily window.</p>
+<h2 id="charts">Charts<a class="headerlink" href="#charts" title="Permanent link">&para;</a></h2>
+<p><code>src/components/Chart.tsx</code> draws them, and there is no charting library: every series here is one measure over
+an ordered axis, which is a path and a few ticks. The endpoints are in <code>pulsestats/api/web/routes/charts.py</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>GET /api/servers/:ref/charts/players?kind=map&amp;limit=30        players per period (map/day/week/month…)
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>GET /api/servers/:ref/charts/new-players?hours=24             first-time joins per hour, every hour filled in
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>GET /api/servers/:ref/charts/entities/:code/:target           one entity's main stats over the last periods
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>GET /api/overview/charts?limit=20&amp;hours=24                    all of the above for every server, in one request
+</code></pre></div>
+<p>The kinds a server offers come from its own period types, so the switch above a chart lists the periods that
+actually exist (<code>map</code>, <code>day</code>, <code>week</code>, <code>month</code>…) rather than a hardcoded set, finest first.</p>
+<p>A new server is the case to keep in mind: with one closed map session there is one point, and with none there
+is the empty state. Neither is a broken chart.</p>
+<p><strong>Which kind an entity is charted over is a property of the entity, not of the server.</strong> A server defining maps,
+days and weeks says nothing about which of them ever counted a given player: picking the server's finest kind
+and hoping drew three empty charts for everybody whose history happened to sit under another one. So the entity
+history reads the kinds that entity has rows under first and charts one of those; <code>kinds[].rows</code> says how many
+each would draw, and the picker disables the ones that would draw nothing.</p>
+<p>The rules the charts follow:</p>
+<ul>
+<li><strong>A bar starts at zero; a line is framed on its own values.</strong> A bar's length <em>is</em> the value, so a cut-off
+  baseline misstates every bar. A line says where the value went, and a skill stat that starts players at 1000
+  is a flat line pinned to the top of a 0–1200 chart — which hides the only thing the chart was drawn to show.
+  <code>baseline="zero"</code> forces a zero floor on a line where "how big" matters more than "which way".</li>
+<li><strong>One series, one hue.</strong> The line is the accent with a 10% wash under it, and there is never a second y-axis:
+  two measures are two charts. Attendance and new players sit side by side for that reason.</li>
+<li><strong>Small multiples, not many lines.</strong> The dashboard draws a pair of charts per server rather than every server
+  as a series on one axis — servers have wildly different player counts, and one chart with eight lines on it
+  would only say which server is biggest, which the table above it already says.</li>
+<li><strong>Nothing is labelled twice.</strong> The axis carries the values, the end of the line carries the latest one, the
+  hover tooltip carries the rest. A number on every point is noise.</li>
+<li><strong>One point is a figure, not a chart.</strong> A single value has no trend to draw, and drawing it anyway puts a lone
+  dot in the middle of an empty plot — which reads as broken rather than as "one map session so far". <code>Chart</code>
+  renders it as the number it is and becomes a chart as soon as there is a second point.</li>
+<li><strong>The numbers are reachable without the picture.</strong> Every chart has a "Show the numbers" toggle rendering the
+  same series as a table, which is also what a screen reader gets (<code>aria-describedby</code>).</li>
+<li><strong>Empty buckets are filled in by the API, not by the browser.</strong> A chart that skipped the hours nobody joined
+  would draw a flat line over them and lie about when nobody joined.</li>
+</ul>
+<h2 id="periods-nested">Periods, nested<a class="headerlink" href="#periods-nested" title="Permanent link">&para;</a></h2>
+<p>A pack gives each period kind a <code>level</code> — a week is wider than a day, which is wider than a map. A flat list
+newest-first mixes four kinds into one stream and never says which map belonged to which day, so the page starts
+at the roots (<code>?roots=true</code>: the periods that are inside no other) and each row opens to show what ran inside it
+(<code>?parent_id=</code>). A level is only fetched when somebody opens it, so a week with four hundred maps under it costs
+nothing until it is asked for. <code>children_count</code> on a row is what tells the page there is anything to open.</p>
+<h2 id="awards">Awards<a class="headerlink" href="#awards" title="Permanent link">&para;</a></h2>
+<p>Two views of the same rows. <strong>Who holds what</strong> (<code>/awards/showcase</code>) is one card per award with the podium of the
+last period that gave it — gold, silver, bronze, the winner larger than the runners-up, an award nobody has won
+still on the wall and marked as such. <strong>Every award given</strong> is the old log, paged and filterable.</p>
+<p>The wall exists because the log answers the wrong question: it is newest-first, so one busy award fills the
+first page and every other award is invisible. "Who holds this" is what people actually ask.</p>
+<p>Medal colour is never the only channel: each medal has its own glyph and a visually hidden "1st" / "2nd" / "3rd"
+beside it, and past third a rank is a plain number rather than a fourth colour nobody can name.</p>
+<h2 id="the-sites-own-settings">The site's own settings<a class="headerlink" href="#the-sites-own-settings" title="Permanent link">&para;</a></h2>
+<p><code>Website.*</code> are rows of <code>pulsestats_settings</code> like everything else, with one difference that matters: the API
+reads them <strong>on every request</strong> instead of at startup, so saving them is live. An announcement nobody sees until
+the daemon is restarted is not an announcement, and a theme is certainly not worth a restart.</p>
+<p><code>GET /api/website</code> is public — a visitor who is not signed in is exactly who the title, the theme and the notice
+are for — and <code>SiteProvider</code> reads it once per load. It drives:</p>
+<ul>
+<li>the name in the sidebar, the top bar and the browser tab;</li>
+<li>the <strong>logo</strong> beside the name, and the <strong>browser tab icon</strong> — both a path or a URL, the same as every other
+  picture here (<code>imageSource()</code> resolves a bare path from the site root). No logo falls back to the first letter
+  of the name, deliberately, the way <code>&lt;Thumb&gt;</code> falls back to initials; the tab icon's <code>&lt;link&gt;</code> is created on
+  demand, since <code>index.html</code> ships without one;</li>
+<li>the accent colour, by overriding the <code>--accent</code> tokens on <code>&lt;html&gt;</code>, so one row recolours links, buttons and
+  every chart line at once;</li>
+<li>the <strong>default</strong> theme, and whether it is <strong>forced</strong>. Three layers (<code>site/themes.ts</code>): a forced theme is
+  everyone's and hides the sidebar's picker; otherwise the visitor's own choice (the picker, kept in their
+  browser) wins, and without one they get the operator's default — <code>system</code> meaning Dark or Light as their
+  device prefers. Un-forcing hands visitors back the choice they had made: it is ignored, never deleted.</li>
+<li>the <strong>imported themes</strong> (#229, <code>components/CustomThemes.tsx</code>): import a <code>.css</code> file, or start from the starter
+  file (every variable with the values of the theme it is based on), edit it with a live check and a sample
+  painted in it (<code>POST /api/website/themes/preview</code> saves nothing), try it on the page, save. They join the
+  picker and the default theme's choices like the built-in ones;</li>
+<li>the dashboard notice, and whether the dashboard shows its games section and its per-server graphs.</li>
+</ul>
+<p>Editing is <code>/website</code>, behind <code>settings.view</code> to open and <code>settings.manage</code> to save.</p>
+<p>The body the form posts is built with <code>onlySiteFields()</code> rather than from whatever state it holds. <code>PUT</code> answers
+with the new settings <em>and</em> with <code>success</code> and <code>changed</code>; merging that answer straight back into the state put
+those two keys into the draft, and the next save posted them — which the API refused, field by field, with
+"Extra inputs are not permitted". Everything entering the site state goes through that filter now, so the
+response can grow a field without the form posting it back.</p>
+<h2 id="permissions">Permissions<a class="headerlink" href="#permissions" title="Permanent link">&para;</a></h2>
+<p>The panel renders itself from <code>GET /api/auth/me</code>, which answers for visitors too (they get the role named by
+<code>WebAPI.AnonymousRole</code>, <code>Viewer</code> by default — that is how the public stats pages work without a login).</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kd">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">can</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useAuth</span><span class="p">();</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="nx">can</span><span class="p">(</span><span class="s2">"players.manage"</span><span class="p">);</span><span class="w">                                  </span><span class="c1">// in logic</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="p">&lt;</span><span class="nt">Can</span><span class="w"> </span><span class="na">permission</span><span class="o">=</span><span class="s">"settings.manage"</span><span class="p">&gt;</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">  </span><span class="p">&lt;</span><span class="nt">button</span><span class="w"> </span><span class="na">onClick</span><span class="o">=</span><span class="p">{</span><span class="nx">save</span><span class="p">}&gt;</span><span class="nx">Save</span><span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span><span class="w">                  </span><span class="p">{</span><span class="cm">/* in markup */</span><span class="p">}</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="p">&lt;/</span><span class="nt">Can</span><span class="p">&gt;</span>
+</code></pre></div>
+<p>Hiding a button is a courtesy, never the protection: the API checks the same permission on every request, and a
+403 says which permission was missing. Roles and their permissions are edited in the panel (<code>/roles</code>), and the
+checkbox grid is built from the API's catalog, so a permission added to the daemon appears there on its own.</p>
+<h2 id="conventions">Conventions<a class="headerlink" href="#conventions" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>One request per page where possible.</strong> The dashboard and the server page are single endpoints on purpose; a
+  page that fans out into ten calls is a page that is slow on a 300 ms connection.</li>
+<li><strong>Live things poll, history does not.</strong> Who is online and the open periods refresh every 10–15 s (<code>refreshMs</code>);
+  listings and profiles load when you open them and have a Refresh button.</li>
+<li><strong>The API formats nothing.</strong> It sends numbers and ISO timestamps; <code>formatValue</code>, <code>formatDate</code>, <code>formatAgo</code> and
+  <code>formatDuration</code> in <code>components/ui.tsx</code> are the only place that decides how they read.</li>
+<li><strong>Errors are shown, not swallowed.</strong> <code>&lt;ErrorBox&gt;</code> prints the API's message, including "your role is missing
+  <code>x.manage</code>" — a blank page with a console error is never acceptable.</li>
+<li><strong>Themes are CSS variables.</strong> Every colour, shadow, radius and font in <code>src/styles.css</code> is a token, and a theme
+  is one <code>[data-theme="&lt;id&gt;"]</code> block redefining them: Dark (the default), Light, Nebula and Sandstone. The theme
+  goes on <code>&lt;html&gt;</code> as <code>data-theme</code> (a small script in <code>index.html</code> applies it before the first paint, from
+  localStorage, so there is no flash), and no <code>data-theme</code> at all means "follow <code>prefers-color-scheme</code>" between
+  Dark and Light. Nothing else branches on the theme: a component that needs a colour asks for a token, the
+  charts included, and a thumbnail's tint takes only its hue from the name. <strong>Adding a theme</strong> is an entry in
+  <code>src/site/themes.ts</code>, its block in <code>src/styles.css</code>, and its id in <code>WEBSITE_THEMES</code>
+  (<code>pulsestats/api/web/schemas.py</code>), which is what the daemon accepts; <code>tests/test_panel_styles.py</code> fails when
+  the three disagree. An <strong>imported</strong> theme (#229) is the same block written by an operator, served by the
+  daemon as <code>/api/website/themes.css</code> (cached in localStorage for the first paint): it goes on <code>&lt;html&gt;</code> with
+  <code>data-base-theme="&lt;built-in id&gt;"</code> beside its <code>data-theme</code>, every built-in block also matches its base
+  attribute, so what the imported file does not set comes from that base.</li>
+<li><strong>Confirmations are dialogs, not <code>window.confirm</code>.</strong> <code>const [dialog, confirm] = useConfirm()</code>, render <code>{dialog}</code>
+  once, and say in the dialog what the action will do.</li>
+<li><strong>A write that worked says so in a toast.</strong> <code>useToast()</code>: <code>toast.success("Saved")</code>, <code>toast.failure("Could not
+  save", caught)</code>. A notice pushed above a table moves everything down, and a page that reloads after saving
+  throws it away. An error toast stays until it is dismissed; a success disappears on its own. A dialog <em>also</em>
+  shows the API's message inline, because that is where the mistake is.</li>
+<li><strong>Phones get the same pages, not fewer.</strong> The sidebar is a drawer, a dialog is a bottom sheet with room for the
+  home bar, a toolbar's controls each take a full row, and a wide table scrolls sideways inside its own
+  <code>.table-wrap</code> rather than widening the page. Only sideways, on every screen: the page is the one thing that
+  scrolls up and down, so the wheel or a finger on a table never gets stuck in it. There is no mobile-only page and no hidden column.</li>
+</ul>
+<h2 id="adding-a-page">Adding a page<a class="headerlink" href="#adding-a-page" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Add the route in <code>src/App.tsx</code>, wrapped in <code>guarded([...])</code> with the permission it needs (and, if it belongs
+   in the sidebar, in <code>Layout.tsx</code> with the same one).</li>
+<li>Load with <code>useApi&lt;T&gt;(path, query)</code>; type the response in <code>src/api/types.ts</code>.</li>
+<li>Render with <code>&lt;Card&gt;</code> / <code>&lt;Table&gt;</code> / <code>&lt;Pager&gt;</code> (or <code>&lt;Tile&gt;</code> for a grid), put the filters in a <code>.toolbar</code> with
+   <code>&lt;SearchInput&gt;</code> and <code>&lt;AdvancedSearch&gt;</code>, and wrap anything that writes in <code>&lt;Can&gt;</code>.</li>
+<li>Writes go through <code>api.post/patch/put/delete</code>, then <code>reload()</code> and a toast; show the API's error message as it
+   is — "your role is missing <code>definitions.manage</code>" and "'kills' is this server's main player stat" are the answer,
+   not something to replace with "Something went wrong".</li>
+</ol>
+<p>The API's interactive documentation (every route, parameter and response) is at <code>http://127.0.0.1:5000/docs</code>
+while the daemon runs — that is the reference for what the panel can show.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../../reference/web-api/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Web API">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Web API
+              </div>
+            </div>
+          </a>
+        
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      PulseStats
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.footer", "navigation.instant", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
